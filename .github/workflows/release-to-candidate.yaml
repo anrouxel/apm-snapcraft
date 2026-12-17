@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  # Run the workflow each time new commits are pushed to the candidate branch. 
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'snap/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  PROTON_PASS_CLI_VERSION: '2.8.1'
+  PROTON_PASS_CLI_HASH: 'd7589cee24326cb8cf839636e979afcfcbbe6518ac6c8d5d903ec613104b1bfe'
+
+jobs:
+  get-architectures:
+    name: 🖥 Get snap architectures
+    runs-on: ubuntu-latest
+    outputs:
+      architectures: ${{ steps.get-architectures.outputs.architectures }}
+      architectures-list: ${{ steps.get-architectures.outputs.architectures-list }}
+    steps:
+      - name: 🖥 Get snap architectures
+        id: get-architectures
+        uses: snapcrafters/ci/get-architectures@main
+
+  release:
+    name: 🚢 Release to latest/candidate
+    needs: get-architectures
+    runs-on: ubuntu-latest
+    environment: "Candidate Branch"
+    strategy:
+      matrix:
+        architecture: ${{ fromJSON(needs.get-architectures.outputs.architectures-list) }}
+    steps:
+      - name: 🔐 Load secrets
+        id: secrets
+        uses: protonpass/load-secret-action@e51765b8ef320ff9304a1f6523737714b67c5ddf
+        with:
+          version: ${{ env.PROTON_PASS_CLI_VERSION }}
+          hash: ${{ env.PROTON_PASS_CLI_HASH }}
+        env:
+          PROTON_PASS_PERSONAL_ACCESS_TOKEN: ${{ secrets.PROTON_PAT }}
+          SNAPCRAFTERS_BOT_COMMIT: ${{ secrets.SNAPCRAFTERS_BOT_COMMIT }}
+          LP_BUILD_SECRET: ${{ secrets.LP_BUILD_SECRET }}
+          SNAP_STORE: ${{ secrets.SNAP_STORE_CANDIDATE }}
+      - name: 🚢 Release to latest/candidate
+        uses: snapcrafters/ci/release-to-candidate@main
+        with:
+          architecture: ${{ matrix.architecture }}
+          launchpad-token: ${{ steps.secrets.outputs.LP_BUILD_SECRET }}
+          repo-token: ${{ steps.secrets.outputs.SNAPCRAFTERS_BOT_COMMIT }}
+          store-token: ${{ steps.secrets.outputs.SNAP_STORE }}
+  
+  call-for-testing:
+    name: 📣 Create call for testing
+    needs: [release, get-architectures]
+    environment: "Candidate Branch"
+    runs-on: ubuntu-latest
+    outputs:
+      issue-number: ${{ steps.issue.outputs.issue-number }}
+    steps:
+      - name: 📣 Create call for testing
+        id: issue
+        uses: snapcrafters/ci/call-for-testing@main
+        with:
+          architectures: ${{ needs.get-architectures.outputs.architectures }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
