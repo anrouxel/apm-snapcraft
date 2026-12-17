@@ -1,0 +1,70 @@
+name: apm-cli
+title: APM - Agent Package Manager
+summary: An open-source, community-driven dependency manager for the agent supply chain
+description: |
+  APM is an open-source, community-driven dependency manager for the
+  agent supply chain, developed by Microsoft.
+
+  Manage skills, instructions, prompts, agents, hooks, plugins and MCP
+  servers across your AI coding environments using a single manifest
+  (apm.yml) and lockfile (apm.lock.yaml).
+
+  Compatible with GitHub Copilot, Claude Code, Cursor, OpenCode, Codex,
+  Gemini CLI, Windsurf, Kiro, Pi and Grok Build.
+
+  Setup:
+    sudo snap connect apm-cli:ssh-keys
+    sudo snap connect apm-cli:password-manager-service
+    sudo snap alias apm-cli apm
+
+  This is a community-maintained Snap package for Ubuntu, Debian,
+  Fedora and other Linux distributions.
+website: https://microsoft.github.io/apm/
+contact: https://github.com/anrouxel/apm-snapcraft/issues
+issues: https://github.com/anrouxel/apm-snapcraft/issues
+source-code: https://github.com/anrouxel/apm-snapcraft
+license: Apache-2.0
+adopt-info: apm-cli
+icon: ../img/Microsoft.png
+version: 0.42.0
+
+base: core24
+grade: stable
+confinement: strict
+compression: lzo
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  apm-cli:
+    command: bin/apm
+    plugs:
+    - home
+    - network
+    - ssh-keys
+    - password-manager-service
+    environment:
+      GIT_EDITOR: nano
+      GIT_CONFIG_NOSYSTEM: "1"
+      GIT_EXEC_PATH: $SNAP/usr/lib/git-core
+      GIT_TEMPLATE_DIR: $SNAP/usr/share/git-core/templates
+
+parts:
+  apm-cli:
+    after: [runtime-deps]
+    plugin: uv
+    source: https://github.com/microsoft/apm.git
+    source-type: git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    build-snaps:
+      - astral-uv
+
+  runtime-deps:
+    plugin: nil
+    stage-packages:
+      - python3
+      - git
+      - nano
+      - ssh
