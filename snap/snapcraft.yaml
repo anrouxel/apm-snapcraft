@@ -13,9 +13,9 @@ description: |
   Gemini CLI, Windsurf, Kiro, Pi and Grok Build.
 
   Setup:
-    sudo snap connect apm-cli:ssh-keys
-    sudo snap connect apm-cli:password-manager-service
-    sudo snap alias apm-cli apm
+  - sudo snap connect apm-cli:ssh-keys
+  - sudo snap connect apm-cli:password-manager-service
+  - sudo snap alias apm-cli apm
 
   This is a community-maintained Snap package for Ubuntu, Debian,
   Fedora and other Linux distributions.
