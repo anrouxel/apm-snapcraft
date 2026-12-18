@@ -52,4 +52,4 @@ What a coding agent loads decides what it knows and what it can do: skills, inst
 
 ## Known limitations
 
-- **Global installation is not yet supported:** The `apm install --global` command currently installs packages in the Snap data directory (`$SNAP_DATA`) instead of the user's home directory.
+- **Global installation is not yet supported:** The `apm install --global` command currently installs packages in the Snap data directory (`$SNAP_USER_DATA`) instead of the user's home directory.
