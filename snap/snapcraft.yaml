@@ -37,6 +37,13 @@ platforms:
   amd64:
   arm64:
 
+plugs:
+  dot-copilot:
+    interface: personal-files
+    write:
+      - $HOME/.copilot
+      - $HOME/.agents
+
 apps:
   apm-cli:
     command: bin/apm
@@ -45,6 +52,7 @@ apps:
     - network
     - ssh-keys
     - password-manager-service
+    - dot-copilot
     environment:
       GIT_EDITOR: nano
       GIT_CONFIG_NOSYSTEM: "1"
