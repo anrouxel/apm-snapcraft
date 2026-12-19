@@ -26,7 +26,7 @@ source-code: https://github.com/anrouxel/apm-snapcraft
 license: Apache-2.0
 adopt-info: apm-cli
 icon: snap/gui/microsoft.png
-version: 0.42.0
+version: 1.0.0
 
 base: core24
 grade: stable
