@@ -38,11 +38,64 @@ platforms:
   arm64:
 
 plugs:
+  dot-apm:
+    interface: personal-files
+    write:
+      - $HOME/.apm
+      - $HOME/.apm-local
+  dot-agents:
+    interface: personal-files
+    write:
+      - $HOME/.agents
+  dot-claude:
+    interface: personal-files
+    write:
+      - $HOME/.claude
+      - $HOME/.claude.json
   dot-copilot:
     interface: personal-files
     write:
       - $HOME/.copilot
-      - $HOME/.agents
+  dot-cursor:
+    interface: personal-files
+    write:
+      - $HOME/.cursor
+  dot-gemini:
+    interface: personal-files
+    write:
+      - $HOME/.gemini
+  dot-codex:
+    interface: personal-files
+    write:
+      - $HOME/.codex
+  dot-opencode:
+    interface: personal-files
+    write:
+      - $HOME/.config/opencode
+  dot-windsurf:
+    interface: personal-files
+    write:
+      - $HOME/.codeium/windsurf
+  dot-kiro:
+    interface: personal-files
+    write:
+      - $HOME/.kiro
+  dot-grok:
+    interface: personal-files
+    write:
+      - $HOME/.grok
+  dot-pi:
+    interface: personal-files
+    write:
+      - $HOME/.pi/agent
+  dot-hermes:
+    interface: personal-files
+    write:
+      - $HOME/.hermes
+  dot-openclaw:
+    interface: personal-files
+    write:
+      - $HOME/.openclaw
 
 apps:
   apm-cli:
@@ -52,7 +105,20 @@ apps:
     - network
     - ssh-keys
     - password-manager-service
+    - dot-apm
+    - dot-agents
+    - dot-claude
     - dot-copilot
+    - dot-cursor
+    - dot-gemini
+    - dot-codex
+    - dot-opencode
+    - dot-windsurf
+    - dot-kiro
+    - dot-grok
+    - dot-pi
+    - dot-hermes
+    - dot-openclaw
     environment:
       GIT_EDITOR: nano
       GIT_CONFIG_NOSYSTEM: "1"
